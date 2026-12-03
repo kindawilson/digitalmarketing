@@ -21,10 +21,10 @@
     body {
       width: 100%;
       height: 100%;
-      min-height: 280px;
+      min-height: 170px;
       margin: 0;
       overflow: hidden;
-      background: var(--deep-teal);
+      background: transparent;
     }
 
     body {
@@ -37,65 +37,24 @@
       isolation: isolate;
       width: 100%;
       height: 100%;
-      min-height: 280px;
+      min-height: 170px;
       border: 1px solid rgba(255, 255, 255, .28);
       background:
-        radial-gradient(circle at 88% 25%, rgba(231, 198, 106, .2), transparent 24%),
-        linear-gradient(130deg, #0e3443 0%, var(--deep-teal) 48%, var(--teal) 100%);
-    }
-
-    .banner::before,
-    .banner::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      border: 2px solid rgba(255, 255, 255, .13);
-      border-radius: 50%;
-    }
-
-    .banner::before {
-      width: 250px;
-      height: 250px;
-      top: -140px;
-      right: -70px;
-      box-shadow: 0 0 0 34px rgba(255, 255, 255, .05);
-    }
-
-    .banner::after {
-      width: 120px;
-      height: 120px;
-      bottom: -78px;
-      left: -28px;
-      box-shadow: 0 0 0 20px rgba(207, 174, 112, .08);
+        radial-gradient(circle at 92% 15%, rgba(231, 198, 106, .12), transparent 34%),
+        linear-gradient(125deg, #0e3443 0%, var(--deep-teal) 58%, #205e70 100%);
     }
 
     .gold-rule {
       position: absolute;
       inset: 0 0 auto;
-      height: 6px;
+      height: 5px;
       background: linear-gradient(90deg, var(--bright-gold), var(--vandy-gold) 58%, #f1d993);
     }
 
-    .brand {
-      position: absolute;
-      z-index: 3;
-      top: 20px;
-      left: 22px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand img {
-      display: block;
-      width: min(215px, 42vw);
-      height: auto;
-    }
-
     .eyebrow {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       color: var(--bright-gold);
-      font-size: clamp(.72rem, 1.8vw, .88rem);
+      font-size: clamp(.64rem, 1.7vw, .78rem);
       font-weight: 800;
       letter-spacing: .16em;
       text-transform: uppercase;
@@ -103,7 +62,7 @@
 
     .stage {
       position: absolute;
-      inset: 70px 24px 28px;
+      inset: 12px 14px 10px;
       display: grid;
       place-items: center;
     }
@@ -119,52 +78,87 @@
       pointer-events: none;
     }
 
-    .intro { animation: intro-scene 20s ease-in-out infinite; }
-    .third { animation: third-scene 20s ease-in-out infinite; }
-    .second { animation: second-scene 20s ease-in-out infinite; }
-    .first { animation: first-scene 20s ease-in-out infinite; }
+    .intro { animation: intro-scene 22s ease-in-out infinite; }
+    .intro-detail { animation: intro-detail-scene 22s ease-in-out infinite; }
+    .third { animation: third-scene 22s ease-in-out infinite; }
+    .second { animation: second-scene 22s ease-in-out infinite; }
+    .first { animation: first-scene 22s ease-in-out infinite; }
 
-    .intro h1 {
-      max-width: 760px;
+    .intro h1,
+    .intro-detail h1 {
+      max-width: 620px;
       margin: 0;
-      font-size: clamp(1.65rem, 5.3vw, 3.15rem);
-      line-height: 1.04;
+      font-size: clamp(1.15rem, 4.4vw, 2rem);
+      line-height: 1.08;
       letter-spacing: -.025em;
       text-transform: uppercase;
     }
 
-    .intro p {
-      margin: 12px 0 0;
+    .intro p,
+    .intro-detail p {
+      margin: 7px 0 0;
       color: var(--soft-white);
-      font-size: clamp(.95rem, 2.4vw, 1.2rem);
+      font-size: clamp(.78rem, 2.2vw, 1rem);
     }
+
+    .announce-word {
+      position: relative;
+      display: table;
+      margin: 0 auto 4px;
+      padding: 0 .16em .08em;
+      color: var(--bright-gold);
+      background: linear-gradient(100deg, var(--vandy-gold) 10%, #fff2b5 45%, var(--bright-gold) 62%, var(--vandy-gold) 88%);
+      background-size: 220% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.18em;
+      letter-spacing: .04em;
+      text-shadow: 0 0 24px rgba(231, 198, 106, .18);
+      animation: announce-pop 22s cubic-bezier(.2, .8, .2, 1) infinite,
+                 announce-shimmer 2.2s linear infinite;
+    }
+
+    .announce-word::before,
+    .announce-word::after {
+      position: absolute;
+      color: #fff2b5;
+      -webkit-text-fill-color: #fff2b5;
+      font-size: .38em;
+      text-shadow: 0 0 10px rgba(255, 242, 181, .85);
+      animation: sparkle 1.4s ease-in-out infinite alternate;
+    }
+
+    .announce-word::before { content: "✦"; top: -.16em; left: -.45em; }
+    .announce-word::after { content: "✦"; right: -.5em; bottom: -.05em; animation-delay: .45s; }
+
+    .announce-rest { display: block; }
 
     .winner-card {
       display: grid;
       grid-template-columns: auto 1fr;
       align-items: center;
-      gap: clamp(16px, 4vw, 34px);
-      width: min(760px, 94%);
-      padding: clamp(16px, 3vw, 25px) clamp(18px, 4vw, 34px);
+      gap: clamp(12px, 3vw, 24px);
+      width: min(660px, 100%);
+      padding: clamp(10px, 2.4vw, 18px) clamp(12px, 3vw, 24px);
       border: 1px solid rgba(255, 255, 255, .28);
-      background: rgba(255, 255, 255, .095);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, .2);
-      backdrop-filter: blur(7px);
+      background: rgba(255, 255, 255, .1);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
       text-align: left;
     }
 
     .rank {
       display: grid;
       place-items: center;
-      width: clamp(74px, 16vw, 112px);
+      width: clamp(54px, 13vw, 76px);
       aspect-ratio: 1;
       border: 3px solid var(--bright-gold);
       border-radius: 50%;
       color: var(--bright-gold);
-      font-size: clamp(2rem, 7vw, 4rem);
+      font-size: clamp(1.45rem, 5vw, 2.3rem);
       font-weight: 800;
       line-height: 1;
-      box-shadow: inset 0 0 0 7px rgba(231, 198, 106, .1);
+      box-shadow: inset 0 0 0 4px rgba(231, 198, 106, .1);
     }
 
     .first .rank {
@@ -176,7 +170,7 @@
     .winner-label {
       margin: 0 0 4px;
       color: var(--bright-gold);
-      font-size: clamp(.72rem, 1.8vw, .9rem);
+      font-size: clamp(.62rem, 1.6vw, .78rem);
       font-weight: 800;
       letter-spacing: .14em;
       text-transform: uppercase;
@@ -184,14 +178,14 @@
 
     .winner-name {
       margin: 0;
-      font-size: clamp(1.55rem, 5vw, 3rem);
+      font-size: clamp(1.22rem, 4vw, 2rem);
       line-height: 1.05;
     }
 
     .profit {
-      margin: 8px 0 0;
+      margin: 5px 0 0;
       color: var(--soft-white);
-      font-size: clamp(1rem, 2.8vw, 1.45rem);
+      font-size: clamp(.82rem, 2.3vw, 1.1rem);
       font-weight: 700;
     }
 
@@ -215,7 +209,7 @@
       height: 100%;
       background: var(--bright-gold);
       transform-origin: left;
-      animation: progress 20s linear infinite;
+      animation: progress 22s linear infinite;
     }
 
     .static-summary { display: none; }
@@ -233,27 +227,33 @@
     }
 
     @keyframes intro-scene {
-      0%, 3% { opacity: 0; transform: translateY(12px) scale(.985); }
-      6%, 18% { opacity: 1; transform: translateY(0) scale(1); }
-      22%, 100% { opacity: 0; transform: translateY(-10px) scale(.99); }
+      0%, 2% { opacity: 0; transform: translateY(12px) scale(.985); }
+      5%, 13% { opacity: 1; transform: translateY(0) scale(1); }
+      16%, 100% { opacity: 0; transform: translateY(-10px) scale(.99); }
+    }
+
+    @keyframes intro-detail-scene {
+      0%, 14% { opacity: 0; transform: translateY(12px) scale(.985); }
+      17%, 26% { opacity: 1; transform: translateY(0) scale(1); }
+      29%, 100% { opacity: 0; transform: translateY(-10px) scale(.99); }
     }
 
     @keyframes third-scene {
-      0%, 20% { opacity: 0; transform: translateY(12px) scale(.985); }
-      24%, 37% { opacity: 1; transform: translateY(0) scale(1); }
-      41%, 100% { opacity: 0; transform: translateY(-10px) scale(.99); }
+      0%, 27% { opacity: 0; transform: translateY(12px) scale(.985); }
+      31%, 43% { opacity: 1; transform: translateY(0) scale(1); }
+      47%, 100% { opacity: 0; transform: translateY(-10px) scale(.99); }
     }
 
     @keyframes second-scene {
-      0%, 39% { opacity: 0; transform: translateY(12px) scale(.985); }
-      43%, 56% { opacity: 1; transform: translateY(0) scale(1); }
-      60%, 100% { opacity: 0; transform: translateY(-10px) scale(.99); }
+      0%, 45% { opacity: 0; transform: translateY(12px) scale(.985); }
+      49%, 61% { opacity: 1; transform: translateY(0) scale(1); }
+      65%, 100% { opacity: 0; transform: translateY(-10px) scale(.99); }
     }
 
     @keyframes first-scene {
-      0%, 58% { opacity: 0; transform: translateY(12px) scale(.985); }
-      62%, 92% { opacity: 1; transform: translateY(0) scale(1); }
-      97%, 100% { opacity: 0; transform: translateY(-10px) scale(.99); }
+      0%, 63% { opacity: 0; transform: translateY(12px) scale(.985); }
+      67%, 93% { opacity: 1; transform: translateY(0) scale(1); }
+      98%, 100% { opacity: 0; transform: translateY(-10px) scale(.99); }
     }
 
     @keyframes progress {
@@ -261,22 +261,36 @@
       to { transform: scaleX(1); }
     }
 
+    @keyframes announce-pop {
+      0%, 2% { opacity: 0; transform: scale(.62) rotate(-3deg); letter-spacing: -.04em; }
+      5% { opacity: 1; transform: scale(1.12) rotate(1deg); letter-spacing: .1em; }
+      8%, 13% { opacity: 1; transform: scale(1) rotate(0); letter-spacing: .04em; }
+      16%, 100% { opacity: 0; transform: scale(.96); }
+    }
+
+    @keyframes announce-shimmer {
+      from { background-position: 180% center; }
+      to { background-position: -40% center; }
+    }
+
+    @keyframes sparkle {
+      from { opacity: .25; transform: scale(.65) rotate(0); }
+      to { opacity: 1; transform: scale(1.15) rotate(18deg); }
+    }
+
     @media (max-width: 520px) {
       html,
       body,
-      .banner { min-height: 310px; }
+      .banner { min-height: 190px; }
 
-      .brand { top: 17px; left: 17px; }
-      .stage { inset: 64px 15px 25px; }
+      .stage { inset: 11px 10px 9px; }
 
       .winner-card {
-        grid-template-columns: 1fr;
-        justify-items: center;
         gap: 10px;
-        text-align: center;
+        padding: 12px;
       }
 
-      .rank { width: 72px; }
+      .rank { width: 56px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -285,11 +299,11 @@
 
       .static-summary {
         position: absolute;
-        inset: 66px 18px 18px;
+        inset: 11px 10px 9px;
         display: grid;
         align-content: center;
-        gap: 8px;
-        padding: 18px;
+        gap: 4px;
+        padding: 12px;
         border: 1px solid rgba(255, 255, 255, .28);
         background: rgba(255, 255, 255, .08);
       }
@@ -297,20 +311,16 @@
       .static-summary h1 {
         margin: 0 0 4px;
         color: var(--bright-gold);
-        font-size: clamp(1.25rem, 4vw, 2rem);
+        font-size: clamp(1rem, 3.6vw, 1.5rem);
       }
 
-      .static-summary p { margin: 0; font-size: clamp(.9rem, 2vw, 1.05rem); }
+      .static-summary p { margin: 0; font-size: clamp(.78rem, 2vw, .95rem); }
     }
   </style>
 </head>
 <body>
   <main class="banner" aria-labelledby="accessibleTitle">
     <div class="gold-rule" aria-hidden="true"></div>
-
-    <div class="brand">
-      <img src="https://kindawilson.github.io/digitalmarketing/Week%203/Dimensional_V_White_Lockup.png" alt="Vanderbilt University">
-    </div>
 
     <div class="sr-only">
       <h1 id="accessibleTitle">Announcing the top three SIM earners, ranked on cumulative profit</h1>
@@ -325,8 +335,14 @@
       <section class="scene intro">
         <div>
           <p class="eyebrow">Digital Marketing SIMternship</p>
-          <h1>Announcing the Top Three SIM Earners</h1>
-          <p>(ranked on cumulative profit)</p>
+          <h1><span class="announce-word">Announcing</span><span class="announce-rest">the Top Three SIM Earners</span></h1>
+        </div>
+      </section>
+
+      <section class="scene intro-detail">
+        <div>
+          <p class="eyebrow">Leaderboard Results</p>
+          <h1>Ranked on Cumulative Profit</h1>
         </div>
       </section>
 
