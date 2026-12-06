@@ -225,6 +225,30 @@
     }
     .announcement p { margin: 0 0 13px; }
     .announcement a { color: var(--teal); font-weight: 700; text-underline-offset: 3px; }
+    .presentation-title { margin-bottom: 16px; }
+    .presentation-order {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .presentation-day {
+      padding: 15px 17px;
+      border: 1px solid var(--light-gray);
+      border-top: 5px solid var(--gold);
+      background: var(--white);
+    }
+    .presentation-day h4 {
+      margin: 0 0 9px;
+      color: var(--deep-teal);
+      font-family: "Century Gothic", "Aptos Display", "Segoe UI", Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+    .presentation-day ol { margin: 0; padding-left: 24px; }
+    .presentation-day li + li { margin-top: 4px; }
+    @media (max-width: 700px) {
+      .presentation-order { grid-template-columns: 1fr; }
+    }
 
     .weekly-grid {
       display: grid;
@@ -500,11 +524,26 @@
         <aside class="panel announcement">
           <h2 class="panel-heading">Announcements</h2>
           <div class="announcement-body">
-            <p><strong>CONGRATS to the Bertagna Design Award Winners!</strong></p>
-            <ul>
-              <li>Victoria Varano</li>
-              <li>Noel Nordvall</li>
-            </ul>
+            <h3 class="presentation-title">Team Presentation Order</h3>
+            <div class="presentation-order">
+              <section class="presentation-day">
+                <h4>Tuesday: Staccato</h4>
+                <ol>
+                  <li>Off Script</li>
+                  <li>Team 3:1 Co.</li>
+                  <li>The SoundWaves</li>
+                </ol>
+              </section>
+              <section class="presentation-day">
+                <h4>Thursday: Bungalow Potter</h4>
+                <ol>
+                  <li>VK&amp;J</li>
+                  <li>SWIVs</li>
+                  <li>Kiln&rsquo; It</li>
+                  <li>Sick 7</li>
+                </ol>
+              </section>
+            </div>
           </div>
         </aside>
       </section>
@@ -512,20 +551,14 @@
       <section class="weekly-grid" aria-label="Weekly preparation and due items">
         <article class="panel weekly-card">
           <h2>Class Prep</h2>
-          <h3>Tuesday</h3>
           <ul>
-            <li>Read Sections 1–3.</li>
-          </ul>
-          <h3>Thursday</h3>
-          <ul>
-            <li>Read Section 4-5.</li>
-            <li>Watch Expert Discussion: Savannah Bananas</li>
+            <li>Either upload your presentation or do a tech check ahead of time.</li>
           </ul>
         </article>
         <article class="panel weekly-card due">
           <h2>Items Due Soon</h2>
           <ul>
-            <li><strong>Thursday Dec 3 at Noon:</strong> Digital Marketing SIMTernship Rounds 1-3</li>
+            <li><strong>Sunday, Dec 13 at midnight:</strong> Final Project Paper</li>
           </ul>
         </article>
       </section>
@@ -541,8 +574,8 @@
         <a class="module-card" href="https://brightspace.vanderbilt.edu/d2l/le/lessons/664892/topics/4520378"><span class="module-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="28" rx="2"/><path d="M5 15h38M11 11.5h.01M16 11.5h.01M17 42h14M24 36v6M13 22h10v8H13zM28 22h8M28 27h8"/></svg></span><span class="module-title">Week 3: Website, UX/UI</span></a>
         <a class="module-card" href="#"><span class="module-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="13"/><path d="M31 31l11 11M15 21h12M21 15v12"/></svg></span><span class="module-title">Week 4: SEO</span></a>
         <a class="module-card" href="#"><span class="module-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 27V15l27-8v28L7 27zM34 17h6M35 23h8M34 29h6M12 28l3 12h8l-4-10"/></svg></span><span class="module-title">Week 5: Digital Ads</span></a>
-        <a class="module-card current-week" href="#"><span class="current-label">Current</span><span class="module-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h32v23H24l-10 7v-7H8zM15 19h18M15 25h13"/></svg></span><span class="module-title">Week 6: Social Media</span></a>
-        <a class="module-card" href="#"><span class="module-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 7h34v25H7zM16 41h16M24 32v9M13 25l7-7 5 5 9-10"/></svg></span><span class="module-title">Week 7: Presentations</span></a>
+        <a class="module-card" href="#"><span class="module-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h32v23H24l-10 7v-7H8zM15 19h18M15 25h13"/></svg></span><span class="module-title">Week 6: Social Media</span></a>
+        <a class="module-card current-week" href="#"><span class="current-label">Current</span><span class="module-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 7h34v25H7zM16 41h16M24 32v9M13 25l7-7 5 5 9-10"/></svg></span><span class="module-title">Week 7: Presentations</span></a>
         <a class="module-card" href="https://brightspace.vanderbilt.edu/d2l/le/lessons/664892/topics/4482905"><span class="module-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h28v36H10zM16 14h16M16 21h16M16 28h10M30 35l3 3 7-8"/></svg></span><span class="module-title">Final Project Info</span></a>
       </div>
     </section>
